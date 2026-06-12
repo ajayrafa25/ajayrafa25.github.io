@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajay Kumar Sigatapu — AI Engineer</title>
+<meta name="description" content="Ajay Kumar Sigatapu — AI Engineer at Valeo. BEV perception research, ML infrastructure, and creator of Apex, a self-hosted ML platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: #151a26;
+    --border: #232a3a;
+    --text: #e6e9f0;
+    --muted: #9aa3b5;
+    --accent: #5eead4;
+    --accent2: #818cf8;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11,14,20,.85); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { font-family: var(--mono); font-weight: 600; color: var(--text); }
+  nav .logo span { color: var(--accent); }
+  nav .links a { color: var(--muted); margin-left: 24px; font-size: 14px; font-weight: 500; }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  header { padding: 96px 0 72px; }
+  .kicker {
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .subtitle { font-size: clamp(17px, 2.5vw, 21px); color: var(--muted); margin-top: 20px; max-width: 640px; }
+  .subtitle strong { color: var(--text); font-weight: 600; }
+  .hero-cta { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text); transition: all .15s;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #07211c; border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-size: 24px; font-weight: 700; margin-bottom: 28px; letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::before { content: ""; width: 22px; height: 3px; background: var(--accent); border-radius: 2px; }
+
+  /* Featured (Apex) */
+  .featured {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px;
+    background: linear-gradient(135deg, var(--card), var(--bg-soft));
+    border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+    align-items: center;
+  }
+  .featured img {
+    width: 100%; border-radius: 10px; border: 1px solid var(--border);
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+  }
+  .featured .tag {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    color: var(--accent2); border: 1px solid var(--accent2); border-radius: 99px;
+    padding: 3px 12px; margin-bottom: 14px;
+  }
+  .featured h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .featured p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .featured ul { list-style: none; margin: 14px 0 20px; }
+  .featured li { color: var(--muted); font-size: 14px; padding-left: 22px; position: relative; margin-bottom: 7px; }
+  .featured li::before { content: "▸"; color: var(--accent); position: absolute; left: 0; }
+  .featured .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  code { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--border); padding: 2px 7px; border-radius: 5px; color: var(--accent); }
+
+  /* Publication */
+  .pub {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px;
+  }
+  .pub h3 { font-size: 18px; font-weight: 700; }
+  .pub .authors { color: var(--muted); font-size: 14px; margin: 8px 0 4px; }
+  .pub .authors b { color: var(--text); }
+  .pub .venue { font-family: var(--mono); font-size: 13px; color: var(--accent2); margin-bottom: 12px; }
+  .pub p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .pub .links a { margin-right: 18px; font-size: 14px; font-weight: 600; }
+
+  /* Project grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; display: flex; flex-direction: column; transition: all .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .card h3 a { color: var(--text); }
+  .card p { color: var(--muted); font-size: 14px; flex: 1; }
+  .card .meta { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 99px; padding: 2px 10px;
+  }
+
+  /* Skills */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    font-family: var(--mono); font-size: 13.5px; color: var(--text);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 14px;
+  }
+
+  /* Contact */
+  .contact p { color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    .featured { grid-template-columns: 1fr; }
+    nav .links a { margin-left: 14px; font-size: 13px; }
+    header { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">ajay<span>@</span>sigatapu</div>
+    <div class="links">
+      <a href="#apex">Apex</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap">
+  <div class="kicker">// AI Engineer · ML Infrastructure · BEV Perception</div>
+  <h1>Ajay Kumar Sigatapu</h1>
+  <p class="subtitle">
+    AI Engineer at <strong>Valeo</strong>. I work on scalable ML pipelines and
+    bird's-eye-view perception for autonomous driving — and I build
+    <strong>developer tools for ML teams</strong>, including
+    <a href="https://tryapex.dev">Apex</a>, a self-hosted ML platform live on PyPI.
+  </p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#apex">See my work ↓</a>
+    <a class="btn" href="https://github.com/ajayrafa25">GitHub</a>
+    <a class="btn" href="mailto:ajaynitk25@gmail.com">Email me</a>
+  </div>
+</header>
+
+<section id="apex">
+  <div class="wrap">
+    <h2>Featured — Apex</h2>
+    <div class="featured">
+      <div>
+        <span class="tag">Founder · Live product</span>
+        <h3>Apex — Your GPU. Your team. No cloud tax.</h3>
+        <p>
+          A self-hosted ML platform for small AI teams: one <code>pip install apex-ml</code>
+          turns a shared GPU workstation into a full training platform.
+        </p>
+        <ul>
+          <li>Job queue with priorities, dependencies and automatic retries</li>
+          <li>Docker-based training runs with GPU passthrough</li>
+          <li>Real-time GPU telemetry — VRAM, temperature, power, per-job history</li>
+          <li>Browser-native VS Code dev sessions on the team's GPU</li>
+          <li>JWT auth, seat-based licensing, live log streaming over WebSocket</li>
+        </ul>
+        <div class="links">
+          <a href="https://tryapex.dev">tryapex.dev →</a>
+          <a href="https://pypi.org/project/apex-ml/">PyPI →</a>
+          <a href="https://github.com/apexhq-dev/apex">Source →</a>
+        </div>
+      </div>
+      <img src="assets/apex-overview.png" alt="Apex dashboard — live overview with GPU metrics and job queue">
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="pub">
+      <h3>BEV-MoSeg: Segmenting Moving Objects in Bird's Eye View</h3>
+      <div class="authors"><b>Ajay Kumar Sigatapu</b>, Venkatesh Satagopan, Ganesh Sistu, Ravikant Singh, A. V. Narasimhadhan</div>
+      <div class="venue">IEEE Conference Publication · 2023</div>
+      <p>
+        An end-to-end architecture for detecting moving vehicles in bird's-eye-view
+        using correlation / cross-attention over temporal BEV features, evaluated on
+        nuScenes — with custom moving-object labels released to the community.
+        Used as the vision-only baseline in follow-up work such as BEVMOSNet.
+      </p>
+      <div class="links">
+        <a href="https://ieeexplore.ieee.org/document/10406736/">IEEE Xplore →</a>
+        <a href="https://github.com/ajayrafa25/BEV-MoSeg">Project page →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="https://github.com/ajayrafa25/lightning-mmengine">lightning-mmengine</a></h3>
+        <p>
+          A reference scaffold combining PyTorch Lightning (orchestration) with
+          MMEngine (config &amp; registry) — the thesis being that training-framework
+          choice is really two independent choices. Doubles as a Claude Code skill.
+        </p>
+        <div class="meta"><span class="chip">PyTorch Lightning</span><span class="chip">MMEngine</span><span class="chip">Python</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/ajayrafa25/gpuflow">GPUFlow</a></h3>
+        <p>
+          Simple GPU scheduling and distributed training for ML teams — no Kubernetes,
+          no Slurm. The prototype that grew into Apex.
+        </p>
+        <div class="meta"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">PyTorch</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/ajayrafa25/TensorTonic-Solutions">TensorTonic Solutions</a></h3>
+        <p>
+          From-scratch implementations of core machine learning algorithms,
+          solving problems from the TensorTonic platform.
+        </p>
+        <div class="meta"><span class="chip">NumPy</span><span class="chip">ML fundamentals</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span class="skill">Python</span>
+      <span class="skill">PyTorch</span>
+      <span class="skill">PyTorch Lightning</span>
+      <span class="skill">MMEngine / OpenMMLab</span>
+      <span class="skill">BEV Perception</span>
+      <span class="skill">nuScenes</span>
+      <span class="skill">FastAPI</span>
+      <span class="skill">Docker</span>
+      <span class="skill">GPU Infrastructure</span>
+      <span class="skill">MLOps</span>
+      <span class="skill">DVC</span>
+      <span class="skill">CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>
+      Open to conversations about ML infrastructure, BEV perception, and
+      developer tools for AI teams.
+    </p>
+    <div class="hero-cta" style="margin-top:0">
+      <a class="btn primary" href="mailto:ajaynitk25@gmail.com">ajaynitk25@gmail.com</a>
+      <a class="btn" href="https://github.com/ajayrafa25">github.com/ajayrafa25</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ajay Kumar Sigatapu · Built with vanilla HTML/CSS, hosted on GitHub Pages
+</footer>
+
+</body>
+</html>
